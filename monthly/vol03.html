@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우주비행사는 우주에서 무슨 일을 할까 · 월간 OrbitCraft VOL.03</title>
+<meta name="description" content="월간 OrbitCraft 12월호. 우주비행사는 우주에서 무슨 일을 할까: 우주에서의 하루, 과학 실험, 몸이 곧 실험실, 우주 유영, 다음 무대 달, 한국과 우주비행사.">
+<meta name="theme-color" content="#06090d">
+<link rel="icon" type="image/png" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&family=Sora:wght@400;500;600&display=swap">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+
+/* Newsletter article on a 740px reading column, in the same night palette as the
+   main site (identical in light and dark system themes). */
+:root {
+  --paper: #06090d;
+  --panel: #0b0f14;
+  --ink: #eef2f6;
+  --body: #c9d1da;
+  --muted: #8b96a3;
+  --line: rgba(214, 226, 240, .12);
+  --line-2: rgba(214, 226, 240, .22);
+  --accent: #8ccfff;
+  --accent-soft: rgba(140, 207, 255, .1);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --f-display: "Sora", "Noto Sans KR", system-ui, sans-serif;
+  --f-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #06090d; --ink: #eef2f6; } }
+:root[data-theme="dark"] { --paper: #06090d; --ink: #eef2f6; }
+html { background: var(--paper); }
+body {
+  background: var(--paper); color: var(--body);
+  font-family: var(--f-body); font-size: 17px; line-height: 1.9;
+  word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap {
+  max-width: 740px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+header.top { position: sticky; top: 0; z-index: 20; padding-top: env(safe-area-inset-top, 0px); background: rgba(6, 9, 13, .82); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 64px; max-width: 1240px; }
+.logo { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 600 17px var(--f-display); letter-spacing: -.01em; }
+.logo img { display: block; height: 24px; width: auto; }
+.back { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; font-size: 13.5px; color: var(--ink); text-decoration: none; border: 1px solid var(--line-2); border-radius: 2px; transition: border-color .2s, background-color .2s; }
+.back:hover { border-color: var(--ink); background: rgba(238, 242, 246, .06); }
+.progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+
+.mast { position: relative; overflow: hidden; isolation: isolate; border-bottom: 1px solid var(--line); }
+.mast-bg { position: absolute; inset: 0; z-index: -1; }
+.mast-bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; opacity: .5; transform: scale(1.08); animation: mastZoom 2.8s var(--ease) forwards; }
+@keyframes mastZoom { to { transform: scale(1); } }
+.mast-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6, 9, 13, .55) 0%, rgba(6, 9, 13, .45) 45%, var(--paper) 100%); }
+.mast .wrap { padding-block: 120px 44px; }
+.mast .wrap > * { animation: rise .9s var(--ease) both; }
+.mast .wrap > :nth-child(2) { animation-delay: .1s; }
+.mast .wrap > :nth-child(3) { animation-delay: .2s; }
+.mast .wrap > :nth-child(4) { animation-delay: .3s; }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.issue-line { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
+.issue-line b { color: var(--accent); font-weight: 500; }
+.mast h1 { font-family: var(--f-display); font-size: clamp(30px, 5.4vw, 46px); line-height: 1.3; font-weight: 600; margin: 18px 0 8px; text-wrap: balance; letter-spacing: -.025em; color: var(--ink); }
+.mast .sub { font-size: clamp(19px, 3vw, 23px); color: var(--body); margin: 0 0 22px; font-weight: 500; }
+.byline { font-size: 14px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+.byline span + span::before { content: "·"; margin-right: 10px; }
+
+article .wrap { padding-block: 48px 24px; }
+article p { margin: 0 0 1.25em; }
+article .lede { font-size: 19px; line-height: 1.85; color: var(--ink); }
+article h2 { font-family: var(--f-display); font-size: 25px; font-weight: 600; margin: 2.4em 0 .8em; padding-top: 1.2em; border-top: 1px solid var(--line); line-height: 1.4; text-wrap: balance; color: var(--ink); letter-spacing: -.015em; }
+article h3 { font-size: 19px; font-weight: 600; margin: 1.8em 0 .5em; line-height: 1.5; color: var(--ink); }
+article strong { font-weight: 600; color: var(--ink); }
+article ul { margin: 0 0 1.4em; padding-left: 1.2em; }
+article li { margin-bottom: .6em; }
+article li::marker { color: var(--accent); }
+.src { color: var(--muted); font-size: .82em; white-space: nowrap; }
+.src a { text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.src a:hover { color: var(--accent); }
+
+figure { margin: 2.2em 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: var(--panel); }
+figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; line-height: 1.65; }
+.js figure, .js .table-wrap, .js .tl-wrap, .js blockquote.closing { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform 1s var(--ease); }
+.js .in { opacity: 1 !important; transform: none !important; }
+
+.table-wrap { overflow-x: auto; margin: 1.6em 0; border: 1px solid var(--line); background: var(--panel); }
+table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 15px; line-height: 1.6; }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th { font-weight: 600; background: var(--accent-soft); color: var(--ink); }
+td:first-child { font-family: var(--f-mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+table.plain td:first-child { font-family: var(--f-body); font-size: 15px; color: var(--ink); white-space: normal; font-weight: 600; min-width: 7em; }
+table.plain td:first-child a { text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+table.plain tr.us td { background: var(--accent-soft); }
+table.plain tr.us td:first-child { color: var(--accent); }
+
+blockquote.closing {
+  margin: 2.6em 0 0; padding: 26px 0 26px 24px;
+  border-left: 2px solid var(--accent); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  font-size: 19px; line-height: 1.85; font-weight: 500; color: var(--ink); text-wrap: pretty;
+}
+
+.tl-wrap { overflow-x: auto; margin: 1.6em 0 .6em; border: 1px solid var(--line); background: var(--panel); }
+.timeline { display: block; width: 100%; min-width: 600px; height: auto; font-family: var(--f-body); }
+.t-ink { fill: var(--ink); }
+.t-quiet { fill: var(--muted); }
+.f-edge { fill: var(--muted); }
+.s-edge { stroke: var(--muted); }
+.s-grid { stroke: var(--line-2); }
+.hi { fill: var(--accent-soft); stroke: var(--accent); }
+.f-acc { fill: var(--accent); }
+.note { font-size: 14px; color: var(--muted); }
+
+.sources h3 { font-size: 15px; margin: 1.6em 0 .4em; }
+.sources ul { font-size: 14px; line-height: 1.7; padding-left: 1.1em; }
+.sources li { margin-bottom: .3em; }
+.sources a { text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+
+footer { border-top: 1px solid var(--line); margin-top: 48px; }
+footer .wrap { padding-block: 30px calc(30px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; max-width: 1240px; font: 500 11px var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+footer img { display: block; height: 48px; width: auto; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--ink); }
+
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  article .lede { font-size: 17px; }
+  article h2 { font-size: 22px; }
+  .mast .wrap { padding-block: 84px 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mast-bg img, .mast .wrap > * { animation: none; }
+  .js figure, .js .table-wrap, .js .tl-wrap, .js blockquote.closing { opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+
+<script>document.documentElement.classList.add("js");</script>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="OrbitCraft 홈으로">
+      <img src="../assets/mark-light.png" alt="" width="181" height="128">
+      <span>OrbitCraft</span>
+    </a>
+    <a class="back" href="../index.html#monthly">← 월간지 목록</a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<section class="mast">
+  <div class="mast-bg" aria-hidden="true"><img src="img/vol03-1.jpg" alt="" width="1600" height="1067" style="object-position: 50% 40%"></div>
+  <div class="wrap">
+    <div class="issue-line"><b>월간 OrbitCraft</b><span>VOL. 03 · 12월호</span><span>2026.12</span></div>
+    <h1>우주비행사는 우주에서 무슨 일을 할까</h1>
+    <div class="byline"><span>문현빈</span><span>2026년 12월 19일</span></div>
+  </div>
+</section>
+
+<article>
+  <div class="wrap">
+    <p class="lede">우주비행사는 우주에서 쉴 틈 없이 일합니다. 실험을 하고, 정거장을 고치고, 하루 2시간 넘게 운동하며, 때로는 우주복을 입고 밖으로 나갑니다.</p>
+    <p>그 일터인 국제우주정거장(ISS)은 2000년 11월부터 26년 동안 한 번도 빈 적이 없습니다. 지금까지 26개국에서 280명 넘는 사람이 이곳을 다녀갔습니다. <span class="src">(<a href="https://www.nasa.gov/international-space-station/" target="_blank" rel="noopener">NASA</a>)</span> 정거장은 90분마다 지구를 한 바퀴 돌기 때문에, 승무원은 하루에 해돋이와 해넘이를 16번씩 맞습니다. <span class="src">(<a href="https://www.nasa.gov/international-space-station/space-station-facts-and-figures/" target="_blank" rel="noopener">NASA</a>)</span></p>
+    <p>이번 호에서는 우주비행사의 하루를 따라가며 그들이 하는 일을 하나씩 살펴봅니다. 2026년 4월에는 아르테미스 2호 승무원 4명이 반세기 만에 달 곁을 다녀오면서, 우주비행사의 일터가 다시 달까지 넓어졌습니다. <span class="src">(<a href="https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/" target="_blank" rel="noopener">NASA</a>)</span></p>
+    <figure>
+      <img src="img/vol03-1.jpg" width="1600" height="1067" loading="lazy" alt="2021년 11월 크루 드래건이 정거장을 떠나며 찍은 국제우주정거장">
+      <figcaption>2021년 11월 크루 드래건이 정거장을 떠나며 찍은 국제우주정거장 (사진: NASA)</figcaption>
+    </figure>
+
+    <h2>우주에서의 하루</h2>
+    <p>ISS의 하루는 지상 관제센터가 짠 일정표에 따라 그리니치 표준시(GMT)로 돌아갑니다. 해가 하루 16번씩 뜨고 지니, 창밖 밝기로는 시간을 알 수 없기 때문입니다. 아래는 유럽우주국(ESA) 우주비행사 토마 페스케가 소개한 평일 일과입니다. <span class="src">(<a href="https://blogs.esa.int/thomas-pesquet/?p=503" target="_blank" rel="noopener">ESA</a>)</span></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>시간 (그리니치 표준시)</th><th>일과</th></tr></thead>
+        <tbody>
+          <tr><td>06:00~06:30</td><td>기상. 씻고 아침을 먹으며 그날 일정표를 확인</td></tr>
+          <tr><td>07:00~07:30</td><td>아침 회의. 지구의 관제센터들과 그날 할 일을 맞춤</td></tr>
+          <tr><td>오전</td><td>과학 실험, 또는 정비와 물품 정리</td></tr>
+          <tr><td>12:00~12:30</td><td>점심</td></tr>
+          <tr><td>오후</td><td>오전과 바꿔서 정비·물품 정리, 또는 실험</td></tr>
+          <tr><td>17:00~19:00</td><td>운동. 빠질 수 없는 의무 일과</td></tr>
+          <tr><td>19:00</td><td>저녁 회의. 하루 업무를 마무리</td></tr>
+          <tr><td>저녁</td><td>함께 저녁 식사, 자유 시간</td></tr>
+          <tr><td>밤</td><td>취침</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>일정표에는 업무 6시간 30분, 운동 2시간 30분, 수면 8시간 30분이 들어 있습니다. <span class="src">(<a href="https://outpost42.esa.int/blog/the-astronaut-daily-schedule/" target="_blank" rel="noopener">ESA Outpost 42</a>)</span> 페스케는 일하는 시간의 절반을 과학 연구에 썼습니다. <span class="src">(<a href="https://blogs.esa.int/thomas-pesquet/?p=503" target="_blank" rel="noopener">ESA</a>)</span></p>
+    <h3>무중력 속 생활</h3>
+    <ul>
+      <li><strong>씻기</strong>: 정거장에는 샤워 시설이 없어 젖은 수건으로 몸을 닦습니다.</li>
+      <li><strong>화장실</strong>: 물을 쓰지 않습니다. 강한 바람이 배설물을 빨아들입니다.</li>
+      <li><strong>식사</strong>: 음료와 수프는 비닐 팩에 담아 빨대로 마십니다.</li>
+      <li><strong>잠</strong>: 침낭을 벽에 걸고 잡니다. 공기가 잘 돌지 않으면 산소가 부족해 심한 두통을 안고 깰 수 있습니다.</li>
+    </ul>
+    <p class="src">(<a href="https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Astronauts/Daily_life" target="_blank" rel="noopener">ESA</a>)</p>
+
+    <h2>가장 큰 일, 과학 실험</h2>
+    <p>ISS 승무원은 근무 시간의 절반을 연구에 씁니다. <span class="src">(<a href="https://www.nasa.gov/missions/station/iss-research/space-station-research-supports-new-fda-approved-cancer-therapy" target="_blank" rel="noopener">NASA</a>)</span> 2000년 첫 승무원이 도착한 뒤 이곳에서 4,000건 넘는 연구와 기술 시험이 이뤄졌습니다. <span class="src">(<a href="https://www.nasa.gov/missions/station/iss-research/out-of-this-world-discoveries-space-station-research-in-2025/" target="_blank" rel="noopener">NASA</a>)</span></p>
+    <p>중력의 영향이 사라지면 지상에서는 얻기 어려운 결과가 나옵니다. 예를 들어 단백질 결정은 우주에서 더 크고 고르게 자랍니다. <span class="src">(<a href="https://www.nasa.gov/missions/station/iss-research/space-station-research-supports-new-fda-approved-cancer-therapy" target="_blank" rel="noopener">NASA</a>)</span></p>
+    <ul>
+      <li><strong>암 치료제</strong>: 미국 제약사 머크는 2014년부터 정거장에서 면역항암제 키트루다의 결정을 키워 왔습니다. 이 연구는 2025년 9월 미국 식품의약국(FDA)이 승인한 주사형 키트루다 개발에 도움을 줬습니다. 최대 2시간 걸리던 정맥 주입이 3주에 한 번, 약 1분 걸리는 주사로 바뀌었습니다. <span class="src">(<a href="https://www.nasa.gov/missions/station/iss-research/space-station-research-supports-new-fda-approved-cancer-therapy" target="_blank" rel="noopener">NASA</a>)</span></li>
+      <li><strong>우주 농사</strong>: 2015년부터 승무원들은 정거장에서 기른 잎채소 9종과 무, 고추를 먹었습니다. 2021년에는 고추 26개를 137일 동안 길러, 우주에서 기른 작물로 가장 많은 승무원을 먹인 기록을 세웠습니다. 달과 화성에서 먹을거리를 직접 기르기 위한 연구입니다. <span class="src">(<a href="https://www.nasa.gov/missions/station/nasas-second-pepper-harvest-sets-record-on-space-station" target="_blank" rel="noopener">NASA</a>)</span></li>
+      <li><strong>우주 제조</strong>: 2025년에는 신경 재생을 돕는 의료용 임플란트 8개를 정거장에서 3D 프린터로 만들었습니다. <span class="src">(<a href="https://www.nasa.gov/missions/station/iss-research/out-of-this-world-discoveries-space-station-research-in-2025/" target="_blank" rel="noopener">NASA</a>)</span> 지금 머무는 75차 원정대도 우주 제조와 증강현실, 인공지능 기술을 시험하고 있습니다. <span class="src">(<a href="https://www.nasa.gov/international-space-station/" target="_blank" rel="noopener">NASA</a>)</span></li>
+      <li><strong>지구 관측</strong>: 정거장은 세계 인구의 90% 이상이 사는 지역 위를 지나갑니다. 승무원들이 찍은 지구 사진은 350만 장이 넘습니다. <span class="src">(<a href="https://www.nasa.gov/international-space-station/space-station-facts-and-figures/" target="_blank" rel="noopener">NASA</a>)</span></li>
+    </ul>
+    <figure>
+      <img src="img/vol03-2.jpg" width="1600" height="1067" loading="lazy" alt="2021년 9월 ISS의 첨단 식물 재배 장치 안에서 자라는 고추. 우주에서 고추를 기른 첫 실험이었습니다">
+      <figcaption>2021년 9월 ISS의 첨단 식물 재배 장치 안에서 자라는 고추. 우주에서 고추를 기른 첫 실험이었습니다 (사진: NASA)</figcaption>
+    </figure>
+
+    <h2>몸이 곧 실험실</h2>
+    <p>우주비행사는 실험을 하는 사람이면서 그 자신이 실험 대상이기도 합니다. 무중력과 방사선이 몸을 어떻게 바꾸는지 알아야 더 먼 우주로 갈 수 있기 때문입니다. NASA는 우주비행의 위험을 방사선, 고립, 지구와의 거리, 중력 변화, 닫힌 환경 다섯 가지로 나눠 연구합니다. <span class="src">(<a href="https://www.nasa.gov/humans-in-space/the-human-body-in-space/" target="_blank" rel="noopener">NASA</a>)</span></p>
+    <div class="table-wrap">
+      <table class="plain">
+        <thead><tr><th>구분</th><th>몸에 생기는 일</th></tr></thead>
+        <tbody>
+          <tr><td>뼈</td><td>체중을 받치는 뼈의 무기질 밀도가 한 달에 평균 1~1.5%씩 줄어듭니다</td></tr>
+          <tr><td>근육</td><td>지구에서보다 빠르게 근육량이 줄어듭니다</td></tr>
+          <tr><td>체액과 눈</td><td>체액이 머리 쪽으로 몰려 눈을 압박할 수 있습니다</td></tr>
+          <tr><td>방사선</td><td>지구보다 많은 방사선을 받습니다. 위험은 주로 오랜 시간이 지난 뒤에 나타납니다</td></tr>
+          <tr><td>고립</td><td>좁고 바깥과 단절된 곳일수록 행동·인지 문제가 생기기 쉽습니다</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">(<a href="https://www.nasa.gov/humans-in-space/the-human-body-in-space/" target="_blank" rel="noopener">NASA</a>)</p>
+    <p>그래서 운동은 빠질 수 없는 일과입니다. 승무원들은 하루 2시간 넘게 러닝머신과 실내 자전거, 저항 운동 기구로 근육과 뼈를 지킵니다. <span class="src">(<a href="https://www.nasa.gov/international-space-station/space-station-facts-and-figures/" target="_blank" rel="noopener">NASA</a>, <a href="https://outpost42.esa.int/blog/the-astronaut-daily-schedule/" target="_blank" rel="noopener">ESA Outpost 42</a>)</span> 뼈 손실을 막는 약을 먹거나, 허벅지에 압박 밴드를 차서 피가 머리로 몰리지 않게 하기도 합니다. <span class="src">(<a href="https://www.nasa.gov/humans-in-space/the-human-body-in-space/" target="_blank" rel="noopener">NASA</a>)</span></p>
+    <h3>쌍둥이 연구: 1년을 우주에서 보낸 몸</h3>
+    <p>미국 우주비행사 스콧 켈리는 2015~2016년 340일 동안 ISS에 머물렀습니다. 과학자들은 지구에 남은 일란성 쌍둥이 형제 마크 켈리와 그의 몸을 비교했고, 결과는 2019년 4월 학술지 '사이언스'에 실렸습니다. <span class="src">(<a href="https://www.nasa.gov/news-release/nasas-landmark-twins-study-reveals-resilience-of-human-body-in-space/" target="_blank" rel="noopener">NASA</a>)</span></p>
+    <ul>
+      <li><strong>텔로미어</strong>: 노화의 지표로 꼽히는 염색체 끝부분이 우주에서는 오히려 길어졌다가, 지구로 돌아온 뒤 짧아졌습니다. <span class="src">(<a href="https://www.nasa.gov/news-release/nasas-landmark-twins-study-reveals-resilience-of-human-body-in-space/" target="_blank" rel="noopener">NASA</a>)</span></li>
+      <li><strong>유전자</strong>: 우주에서 달라진 유전자 발현의 약 91.3%는 지구로 돌아온 뒤 원래대로 돌아왔습니다. <span class="src">(<a href="https://www.nasa.gov/feature/nasa-s-twins-study-results-published-in-science" target="_blank" rel="noopener">NASA</a>)</span></li>
+      <li><strong>인지 능력</strong>: 귀환 직후 판단 속도와 정확도가 눈에 띄게 떨어졌고, 이 변화는 6개월 동안 이어졌습니다. <span class="src">(<a href="https://www.nasa.gov/feature/nasa-s-twins-study-results-published-in-science" target="_blank" rel="noopener">NASA</a>)</span></li>
+    </ul>
+    <p>연구진은 이 결과가 사람의 몸이 우주에 얼마나 잘 적응하는지를 보여 준다고 평가했습니다. <span class="src">(<a href="https://www.nasa.gov/feature/nasa-s-twins-study-results-published-in-science" target="_blank" rel="noopener">NASA</a>)</span></p>
+
+    <h2>우주 유영</h2>
+    <p>우주 유영은 우주선 밖으로 나가 장비를 고치고, 새 장비를 시험하고, 실험 장치를 다는 일입니다. 한 번 나가면 일에 따라 5~8시간이 걸립니다. <span class="src">(<a href="https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-spacewalk/" target="_blank" rel="noopener">NASA</a>)</span></p>
+    <h3>나가기 전 준비</h3>
+    <ul>
+      <li><strong>산소 호흡</strong>: 우주복을 입은 채 몇 시간 동안 순수한 산소를 마셔 몸속 질소를 빼냅니다. 질소가 남아 있으면 몸속에 기포가 생길 수 있기 때문입니다.</li>
+      <li><strong>에어로크</strong>: 문이 두 개 달린 작은 방을 거쳐 나갑니다. 정거장 안의 공기가 밖으로 새지 않게 하기 위해서입니다.</li>
+      <li><strong>안전줄</strong>: 몸과 공구를 안전줄로 정거장에 묶습니다. 만일을 대비해 작은 분사 장치가 달린 배낭도 멥니다.</li>
+      <li><strong>물속 훈련</strong>: 지구에서는 미국 휴스턴의 거대한 수영장에서 무중력과 비슷한 조건을 만들어 연습합니다. 가상현실 훈련도 함께 합니다.</li>
+    </ul>
+    <p class="src">(<a href="https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-spacewalk/" target="_blank" rel="noopener">NASA</a>)</p>
+    <h3>최근의 우주 유영</h3>
+    <p>2026년 8월부터 9월 1일까지 ISS 승무원들은 한 달 동안 우주 유영을 네 번 했습니다. 마지막 유영에서 두 우주비행사는 6시간 49분 동안 우주선이 다가올 때 쓰는 길잡이 장치를 달고, 정거장 바깥 표면에서 미생물을 채취했습니다. <span class="src">(<a href="https://www.nasa.gov/blogs/spacestation/2026/09/02/station-crew-cleans-up-relaxes-after-busy-month-of-spacewalks/" target="_blank" rel="noopener">NASA</a>)</span></p>
+    <p>2026년 10월 29일에는 ISS에서 미국의 100번째 우주 유영이 있었습니다. 두 우주비행사가 7시간 11분 동안 새 태양전지판을 달았고, 말려 있던 전지판은 모터 없이 저절로 19m 길이로 펼쳐졌습니다. <span class="src">(<a href="https://www.space.com/space-exploration/international-space-station/100-us-spacewalks-from-the-iss-astronauts-deploy-new-solar-array-on-landmark-eva" target="_blank" rel="noopener">Space.com</a>)</span></p>
+    <figure>
+      <img src="img/vol03-3.jpg" width="1280" height="960" loading="lazy" alt="2021년 6월 정거장에 펼쳐진 새 태양전지판(iROSA). 왼쪽의 붉은빛 좁은 판이 기존 태양전지판 일부를 덮고 있습니다">
+      <figcaption>2021년 6월 정거장에 펼쳐진 새 태양전지판(iROSA). 왼쪽의 붉은빛 좁은 판이 기존 태양전지판 일부를 덮고 있습니다 (사진: NASA)</figcaption>
+    </figure>
+    <p>우주 유영은 이제 우주 기관만의 일이 아닙니다. 2024년 9월 12일에는 스페이스X의 크루 드래건에서 처음으로 민간인 두 명이 차례로 밖에 나가 새로 만든 우주복을 시험했습니다. 이 유영은 1시간 46분 동안 이어졌습니다. <span class="src">(<a href="https://www.space.com/spacex-polaris-dawn-first-private-spacewalk" target="_blank" rel="noopener">Space.com</a>)</span></p>
+
+    <h2>정거장 살림, 그리고 예상 밖의 일</h2>
+    <p>ISS는 승무원의 일터이자 집입니다. 그래서 지구의 집처럼 날마다 손보고 살림을 꾸려야 합니다. <span class="src">(<a href="https://blogs.esa.int/thomas-pesquet/?p=503" target="_blank" rel="noopener">ESA</a>)</span></p>
+    <ul>
+      <li><strong>물 재활용</strong>: 소변과 땀, 숨에 섞여 나온 수분까지 모아 마실 물로 바꿉니다. 2023년에는 물 회수율 98%를 달성했고, 그전에는 93~94%였습니다. 승무원 한 명이 마시고 씻는 데 하루 약 3.8L의 물을 씁니다. <span class="src">(<a href="https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station" target="_blank" rel="noopener">NASA</a>)</span></li>
+      <li><strong>화물선 맞이</strong>: 식량과 실험 장비, 부품은 화물선이 실어 옵니다. 2025년에는 처음으로 정거장의 도킹 포트 8곳이 모두 찼습니다. 유인 우주선 3대와 화물선 5대가 한꺼번에 붙어 있었습니다. <span class="src">(<a href="https://www.nasa.gov/missions/station/iss-research/out-of-this-world-discoveries-space-station-research-in-2025/" target="_blank" rel="noopener">NASA</a>)</span></li>
+    </ul>
+    <figure>
+      <img src="img/vol03-4.jpg" width="1600" height="898" loading="lazy" alt="2026년 4월 로봇팔 캐나담2에 붙잡힌 화물선 시그너스 XL. 실험 장비와 보급품 약 5톤을 싣고 왔습니다">
+      <figcaption>2026년 4월 로봇팔 캐나담2에 붙잡힌 화물선 시그너스 XL. 실험 장비와 보급품 약 5톤을 싣고 왔습니다 (사진: NASA)</figcaption>
+    </figure>
+    <h3>8일 일정이 286일로</h3>
+    <p>2024년 6월 6일 보잉의 새 유인 우주선 스타라이너를 타고 ISS에 도착한 NASA 우주비행사 부치 윌모어와 수니 윌리엄스는 원래 8일만 머물 예정이었습니다. 하지만 우주선에서 헬륨이 새고 자세 제어 추진기 5개가 고장 나자, NASA는 스타라이너를 사람 없이 돌려보내기로 했습니다. <span class="src">(<a href="https://www.scientificamerican.com/article/after-286-days-in-space-nasa-astronauts-return-to-earth-with-a-splash/" target="_blank" rel="noopener">Scientific American</a>)</span></p>
+    <p>두 사람은 정거장 승무원으로 합류해 실험과 우주 유영을 이어 갔습니다. 이들을 포함한 크루-9 미국 승무원들은 150가지 넘는 실험과 기술 시험에 900시간 넘게 매달렸습니다. 두 사람은 2025년 3월 18일 스페이스X의 크루 드래건을 타고 286일 만에 지구로 돌아왔습니다. <span class="src">(<a href="https://www.nasa.gov/news-release/welcome-home-nasas-spacex-crew-9-back-on-earth-after-science-mission/" target="_blank" rel="noopener">NASA</a>)</span></p>
+
+    <h2>다음 무대, 달</h2>
+    <p>우주비행사의 일터는 다시 달로 넓어지고 있습니다. 2026년 4월 1일 발사된 아르테미스 2호에는 NASA 우주비행사 3명과 캐나다 우주비행사 1명이 탔고, 10일 동안 달을 돌아 4월 10일 태평양에 내렸습니다. <span class="src">(<a href="https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/" target="_blank" rel="noopener">NASA</a>)</span></p>
+    <h3>달 곁에서 한 일</h3>
+    <ul>
+      <li><strong>우주선 시험</strong>: 오리온 우주선을 손으로 직접 조종해 조종 성능을 확인했습니다. 생명 유지 장치가 깊은 우주에서도 사람을 지킬 수 있는지도 시험했습니다.</li>
+      <li><strong>달 관측</strong>: 4월 6일 달을 지나며 달 표면 사진을 7,000장 넘게 찍었습니다. 달의 밤 쪽에서 운석이 부딪히며 번쩍이는 빛을 보고했고, 크레이터 두 곳의 이름도 제안했습니다.</li>
+      <li><strong>일식 관측</strong>: 오리온에서 보면 달이 해를 가리는 일식도 지켜봤습니다.</li>
+      <li><strong>몸 연구</strong>: '아바타'라는 실험으로 사람의 조직이 무중력과 깊은 우주의 방사선에 어떻게 반응하는지 연구했습니다.</li>
+    </ul>
+    <p class="src">(<a href="https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/" target="_blank" rel="noopener">NASA</a>)</p>
+    <figure>
+      <img src="img/vol03-5.jpg" width="1600" height="1200" loading="lazy" alt="2026년 4월 6일 아르테미스 2호가 달 뒷면을 지날 때 오리온 우주선 태양전지판 날개의 카메라가 찍은 일식. 승무원들은 해가 달 뒤에 거의 한 시간 동안 숨는 모습을 지켜봤습니다">
+      <figcaption>2026년 4월 6일 아르테미스 2호가 달 뒷면을 지날 때 오리온 우주선 태양전지판 날개의 카메라가 찍은 일식. 승무원들은 해가 달 뒤에 거의 한 시간 동안 숨는 모습을 지켜봤습니다 (사진: NASA)</figcaption>
+    </figure>
+    <h3>2027년 지구 궤도 연습, 2028년 달 착륙</h3>
+    <p>2027년 아르테미스 3호 승무원 4명은 지구 궤도에서 블루오리진과 스페이스X의 시험용 달 착륙선에 차례로 도킹하는 연습을 합니다. 임무는 약 2주 동안 이어집니다. <span class="src">(<a href="https://www.nasa.gov/news-release/nasa-marches-toward-artemis-iii-mission-in-2027-names-crew-members/" target="_blank" rel="noopener">NASA</a>)</span></p>
+    <p>2028년 초 아르테미스 4호에서는 승무원 4명 중 2명이 달 남극 근처에 내려 약 1주일 동안 머뭅니다. 이들은 달 위를 걸으며 시료를 모으고, 과학 실험을 하고, 달의 환경을 관찰합니다. <span class="src">(<a href="https://www.nasa.gov/mission/artemis-iv/" target="_blank" rel="noopener">NASA</a>)</span></p>
+    <h3>ISS 이후의 일터</h3>
+    <p>ISS는 2030년 운영을 마친 뒤, 스페이스X가 만드는 궤도 이탈선에 이끌려 사람이 사는 지역을 피해 대기권으로 떨어질 예정입니다. <span class="src">(<a href="https://www.nasa.gov/news-release/nasa-selects-international-space-station-us-deorbit-vehicle/" target="_blank" rel="noopener">NASA</a>)</span> 그 빈자리는 민간 우주정거장이 이어받으려 합니다. 미국 기업 바스트는 첫 민간 우주정거장 '헤이븐-1'을 2027년 1분기에 쏘아 올릴 계획입니다. <span class="src">(<a href="https://www.vastspace.com/updates/vast-advances-haven-1-into-integration-phase" target="_blank" rel="noopener">Vast</a>)</span></p>
+
+    <h2>한국과 우주비행사</h2>
+    <p>한국인의 우주 활동은 2008년 이소연의 비행에서 시작됐습니다. 2025년에는 한국계 미국인 우주비행사가 ISS에서 8개월 동안 일했습니다.</p>
+    <figure>
+      <img src="img/vol03-6.jpg" width="1600" height="1067" loading="lazy" alt="2020년 3월 ISS가 한반도 약 420km 상공을 지날 때 찍은 서울과 주변 도시의 밤 불빛">
+      <figcaption>2020년 3월 ISS가 한반도 약 420km 상공을 지날 때 찍은 서울과 주변 도시의 밤 불빛 (사진: NASA)</figcaption>
+    </figure>
+    <h3>이소연: 9박 10일, 18가지 실험</h3>
+    <p>이소연은 2008년 4월 8일 러시아 소유스 우주선을 타고 올라가, ISS에 9박 10일 동안 머물며 18가지 우주과학 실험을 했습니다. <span class="src">(<a href="https://www.khan.co.kr/article/200804102218572" target="_blank" rel="noopener">경향신문</a>)</span> 실험 가운데에는 이런 것들이 있었습니다.</p>
+    <ul>
+      <li><strong>식물</strong>: 무와 콩을 우주에서 싹 틔워 자라는 모습과 변이를 관찰했습니다.</li>
+      <li><strong>초파리</strong>: 초파리로 중력에 대한 반응과 노화 관련 유전자를 살폈습니다.</li>
+      <li><strong>몸의 변화</strong>: 무중력에서 얼굴이 붓는 변화를 연구하고, 자신의 안압과 심박수를 재었습니다.</li>
+    </ul>
+    <p class="src">(<a href="https://m.seoul.co.kr/news/2008/04/11/20080411015002" target="_blank" rel="noopener">서울신문</a>)</p>
+    <h3>조니 김: ISS에서 245일</h3>
+    <p>한국계 미국인인 NASA 우주비행사 조니 김은 2025년 4월 8일 소유스 MS-27을 타고 ISS에 올라, 12월 9일 카자흐스탄에 내릴 때까지 245일 동안 지구를 3,920바퀴 돌았습니다. <span class="src">(<a href="https://www.nasa.gov/news-release/nasa-astronaut-jonny-kim-crewmates-return-from-space-station/" target="_blank" rel="noopener">NASA</a>)</span></p>
+    <p>그는 혈관이 있는 3D 프린팅 조직이 무중력에서 어떻게 변하는지 연구했습니다. 여러 대의 로봇을 원격으로 지휘하는 실험과, DNA를 닮은 나노 소재를 우주에서 만드는 연구에도 참여했습니다. <span class="src">(<a href="https://www.nasa.gov/news-release/nasa-astronaut-jonny-kim-crewmates-return-from-space-station/" target="_blank" rel="noopener">NASA</a>)</span> 로봇팔 캐나담2를 조종해 새 화물선 '시그너스 XL'을 처음으로 붙잡아, 약 5톤의 보급품을 정거장에 들이기도 했습니다. <span class="src">(<a href="https://www.nasa.gov/news-release/nasa-astronaut-jonny-kim-departs-agency-to-continue-military-service/" target="_blank" rel="noopener">NASA</a>)</span></p>
+    <h3>한국의 다음 우주인</h3>
+    <p>2025년 2월 윤영빈 당시 우주항공청장은 2030년대 중반쯤 우주인을 양성하고 유인 발사체를 추진할 것으로 내다봤습니다. 특히 무중력 훈련에는 상당한 예산과 제도 정비가 필요하다고 덧붙였습니다. <span class="src">(<a href="https://view.asiae.co.kr/en/article/2025022510583368456" target="_blank" rel="noopener">아시아경제</a>)</span></p>
+
+    <h2>한눈에 보는 연표</h2>
+    <div class="tl-wrap">
+<svg class="timeline" viewBox="0 0 760 950" role="img" aria-label="ISS에서 26년, 우주비행사의 일터가 다시 달로 넓어진다" font-size="13">
+<text x="24" y="30" font-size="15" font-weight="600" class="t-ink">ISS에서 26년, 우주비행사의 일터가 다시 달로 넓어진다</text>
+<text x="24" y="50" font-size="11.5" class="t-quiet">유인 우주활동 주요 사건, 1998~2030</text>
+<circle cx="30" cy="70" r="5" class="f-edge"/><text x="42" y="74" font-size="11.5" class="t-quiet">완료</text>
+<circle cx="90" cy="70" r="5" fill="none" class="s-edge" stroke-width="1.5"/><text x="102" y="74" font-size="11.5" class="t-quiet">예정</text>
+<circle cx="150" cy="70" r="5" class="f-acc"/><text x="162" y="74" font-size="11.5" class="t-quiet">한국인·한국계 우주비행사</text>
+<text x="336" y="104" text-anchor="end" font-weight="600" class="t-ink">지구 궤도</text><text x="424" y="104" font-weight="600" class="t-ink">달</text>
+<line x1="350" x2="350" y1="114" y2="926" class="s-grid" stroke-width="1.25"/><line x1="410" x2="410" y1="114" y2="926" class="s-grid" stroke-width="1.25"/>
+<text x="24" y="176.0" font-size="11.5" class="t-quiet">2000</text><line x1="344" x2="356" y1="172.0" y2="172.0" class="s-grid"/><line x1="404" x2="416" y1="172.0" y2="172.0" class="s-grid"/>
+<text x="24" y="296.0" font-size="11.5" class="t-quiet">2005</text><line x1="344" x2="356" y1="292.0" y2="292.0" class="s-grid"/><line x1="404" x2="416" y1="292.0" y2="292.0" class="s-grid"/>
+<text x="24" y="416.0" font-size="11.5" class="t-quiet">2010</text><line x1="344" x2="356" y1="412.0" y2="412.0" class="s-grid"/><line x1="404" x2="416" y1="412.0" y2="412.0" class="s-grid"/>
+<text x="24" y="536.0" font-size="11.5" class="t-quiet">2015</text><line x1="344" x2="356" y1="532.0" y2="532.0" class="s-grid"/><line x1="404" x2="416" y1="532.0" y2="532.0" class="s-grid"/>
+<text x="24" y="656.0" font-size="11.5" class="t-quiet">2020</text><line x1="344" x2="356" y1="652.0" y2="652.0" class="s-grid"/><line x1="404" x2="416" y1="652.0" y2="652.0" class="s-grid"/>
+<text x="24" y="776.0" font-size="11.5" class="t-quiet">2025</text><line x1="344" x2="356" y1="772.0" y2="772.0" class="s-grid"/><line x1="404" x2="416" y1="772.0" y2="772.0" class="s-grid"/>
+<text x="24" y="896.0" font-size="11.5" class="t-quiet">2030</text><line x1="344" x2="356" y1="892.0" y2="892.0" class="s-grid"/><line x1="404" x2="416" y1="892.0" y2="892.0" class="s-grid"/>
+<line x1="24" x2="736" y1="819.2" y2="819.2" class="s-edge" stroke-width="1" stroke-dasharray="4 4"/><text x="24" y="813.2" font-size="11.5" font-weight="600" class="t-ink">지금 2026.12</text>
+<circle cx="350" cy="145.2" r="6" class="f-edge"/>
+<text x="336" y="149.2" text-anchor="end" font-size="11.5" class="t-quiet">1998.11</text>
+<text x="260" y="149.2" text-anchor="end" class="t-ink">ISS 첫 모듈 발사</text>
+<circle cx="350" cy="192.1" r="6" class="f-edge"/>
+<text x="336" y="196.1" text-anchor="end" font-size="11.5" class="t-quiet">2000.11</text>
+<text x="260" y="196.1" text-anchor="end" class="t-ink">ISS 상주 시작</text>
+<circle cx="350" cy="370.4" r="6" class="f-acc"/>
+<text x="336" y="374.4" text-anchor="end" font-size="11.5" class="t-quiet">2008.4</text>
+<text x="260" y="374.4" text-anchor="end" font-weight="600" class="t-ink">이소연, 한국 첫 우주인</text>
+<circle cx="350" cy="537.6" r="6" class="f-edge"/>
+<text x="336" y="541.6" text-anchor="end" font-size="11.5" class="t-quiet">2015.3</text>
+<text x="260" y="541.6" text-anchor="end" class="t-ink">스콧 켈리, 340일 체류 시작</text>
+<circle cx="350" cy="661.8" r="6" class="f-edge"/>
+<text x="336" y="665.8" text-anchor="end" font-size="11.5" class="t-quiet">2020.5</text>
+<text x="260" y="665.8" text-anchor="end" class="t-ink">크루 드래건 첫 유인 비행</text>
+<circle cx="350" cy="764.7" r="6" class="f-edge"/>
+<text x="336" y="768.7" text-anchor="end" font-size="11.5" class="t-quiet">2024.9</text>
+<text x="260" y="768.7" text-anchor="end" class="t-ink">첫 민간 우주 유영</text>
+<circle cx="350" cy="778.4" r="6" class="f-acc"/>
+<text x="336" y="785.7" text-anchor="end" font-size="11.5" class="t-quiet">2025.4</text>
+<text x="260" y="785.7" text-anchor="end" font-weight="600" class="t-ink">조니 김, 245일 임무 시작</text>
+<circle cx="410" cy="801.9" r="6" class="f-edge"/>
+<text x="424" y="805.9" font-size="11.5" class="t-quiet">2026.4</text>
+<text x="500" y="805.9" class="t-ink">아르테미스 2호, 달 근접 비행</text>
+<circle cx="410" cy="831.9" r="6" fill="none" class="s-edge" stroke-width="1.5"/>
+<text x="424" y="835.9" font-size="11.5" class="t-quiet">2027년 예정</text>
+<text x="500" y="835.9" class="t-ink">아르테미스 3호, 지구 궤도 도킹 시험</text>
+<circle cx="410" cy="846.0" r="6" fill="none" class="s-edge" stroke-width="1.5"/>
+<text x="424" y="852.9" font-size="11.5" class="t-quiet">2028년 예정</text>
+<text x="500" y="852.9" class="t-ink">아르테미스 4호, 달 남극 착륙</text>
+<circle cx="350" cy="903.9" r="6" fill="none" class="s-edge" stroke-width="1.5"/>
+<text x="336" y="907.9" text-anchor="end" font-size="11.5" class="t-quiet">2030년 예정</text>
+<text x="260" y="907.9" text-anchor="end" class="t-ink">ISS 운영 종료</text>
+</svg>
+    </div>
+    <p class="note">점선 위는 이미 일어난 일, 아래는 예정입니다. 예정 연도는 개발 사정에 따라 바뀔 수 있습니다.</p>
+
+    <section class="sources">
+      <h2>출처</h2>
+      <h3>우주정거장과 하루</h3>
+      <ul>
+        <li><a href="https://www.nasa.gov/international-space-station/" target="_blank" rel="noopener">NASA – 국제우주정거장</a></li>
+        <li><a href="https://www.nasa.gov/international-space-station/space-station-facts-and-figures/" target="_blank" rel="noopener">NASA – 국제우주정거장 기본 정보</a></li>
+        <li><a href="https://blogs.esa.int/thomas-pesquet/?p=503" target="_blank" rel="noopener">ESA – 토마 페스케의 하루</a></li>
+        <li><a href="https://outpost42.esa.int/blog/the-astronaut-daily-schedule/" target="_blank" rel="noopener">ESA Outpost 42 – 우주비행사의 일과표 (2014.11.29)</a></li>
+        <li><a href="https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Astronauts/Daily_life" target="_blank" rel="noopener">ESA – 우주에서의 생활</a></li>
+      </ul>
+      <h3>과학 실험</h3>
+      <ul>
+        <li><a href="https://www.nasa.gov/missions/station/iss-research/out-of-this-world-discoveries-space-station-research-in-2025/" target="_blank" rel="noopener">NASA – 2025년 우주정거장 연구 성과</a></li>
+        <li><a href="https://www.nasa.gov/missions/station/iss-research/space-station-research-supports-new-fda-approved-cancer-therapy" target="_blank" rel="noopener">NASA – 우주정거장 연구가 도운 주사형 항암제</a></li>
+        <li><a href="https://www.nasa.gov/missions/station/nasas-second-pepper-harvest-sets-record-on-space-station" target="_blank" rel="noopener">NASA – 우주 고추 두 번째 수확</a></li>
+      </ul>
+      <h3>몸과 건강</h3>
+      <ul>
+        <li><a href="https://www.nasa.gov/humans-in-space/the-human-body-in-space/" target="_blank" rel="noopener">NASA – 우주에서의 인체</a></li>
+        <li><a href="https://www.nasa.gov/news-release/nasas-landmark-twins-study-reveals-resilience-of-human-body-in-space/" target="_blank" rel="noopener">NASA – 쌍둥이 연구 결과 발표 (2019.4.11)</a></li>
+        <li><a href="https://www.nasa.gov/feature/nasa-s-twins-study-results-published-in-science" target="_blank" rel="noopener">NASA – 쌍둥이 연구 결과 요약</a></li>
+      </ul>
+      <h3>우주 유영과 살림</h3>
+      <ul>
+        <li><a href="https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-a-spacewalk/" target="_blank" rel="noopener">NASA – 우주 유영이란</a></li>
+        <li><a href="https://www.nasa.gov/blogs/spacestation/2026/09/02/station-crew-cleans-up-relaxes-after-busy-month-of-spacewalks/" target="_blank" rel="noopener">NASA – 한 달 동안 네 번의 우주 유영 (2026.9.2)</a></li>
+        <li><a href="https://www.space.com/space-exploration/international-space-station/100-us-spacewalks-from-the-iss-astronauts-deploy-new-solar-array-on-landmark-eva" target="_blank" rel="noopener">Space.com – ISS 미국 100번째 우주 유영 (2026.10.29)</a></li>
+        <li><a href="https://www.space.com/spacex-polaris-dawn-first-private-spacewalk" target="_blank" rel="noopener">Space.com – 첫 민간 우주 유영 (2024.9.12)</a></li>
+        <li><a href="https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station" target="_blank" rel="noopener">NASA – 물 회수율 98% 달성 (2023.6.20)</a></li>
+        <li><a href="https://www.scientificamerican.com/article/after-286-days-in-space-nasa-astronauts-return-to-earth-with-a-splash/" target="_blank" rel="noopener">Scientific American – 286일 만에 돌아온 우주비행사들 (2025.3.18)</a></li>
+        <li><a href="https://www.nasa.gov/news-release/welcome-home-nasas-spacex-crew-9-back-on-earth-after-science-mission/" target="_blank" rel="noopener">NASA – 크루-9 귀환 (2025.3.18)</a></li>
+      </ul>
+      <h3>달과 그 이후</h3>
+      <ul>
+        <li><a href="https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/" target="_blank" rel="noopener">NASA – 아르테미스 2호 귀환 (2026.4)</a></li>
+        <li><a href="https://www.nasa.gov/news-release/nasa-marches-toward-artemis-iii-mission-in-2027-names-crew-members/" target="_blank" rel="noopener">NASA – 아르테미스 3호 승무원 발표 (2026.6.9)</a></li>
+        <li><a href="https://www.nasa.gov/mission/artemis-iv/" target="_blank" rel="noopener">NASA – 아르테미스 4호</a></li>
+        <li><a href="https://www.nasa.gov/news-release/nasa-selects-international-space-station-us-deorbit-vehicle/" target="_blank" rel="noopener">NASA – ISS 궤도 이탈선 선정 (2024.6.26)</a></li>
+        <li><a href="https://www.vastspace.com/updates/vast-advances-haven-1-into-integration-phase" target="_blank" rel="noopener">Vast – 헤이븐-1 발사 일정 (2026.1.20)</a></li>
+      </ul>
+      <h3>한국</h3>
+      <ul>
+        <li><a href="https://www.khan.co.kr/article/200804102218572" target="_blank" rel="noopener">경향신문 – 이소연 탑승 소유스, 우주정거장 도킹 성공 (2008.4.10)</a></li>
+        <li><a href="https://m.seoul.co.kr/news/2008/04/11/20080411015002" target="_blank" rel="noopener">서울신문 – 이소연의 18가지 우주 실험 (2008.4.11)</a></li>
+        <li><a href="https://www.nasa.gov/news-release/nasa-astronaut-jonny-kim-crewmates-return-from-space-station/" target="_blank" rel="noopener">NASA – 조니 김과 승무원들 귀환 (2025.12.9)</a></li>
+        <li><a href="https://www.nasa.gov/news-release/nasa-astronaut-jonny-kim-departs-agency-to-continue-military-service/" target="_blank" rel="noopener">NASA – 조니 김, 군 복무 복귀 (2026.8.27)</a></li>
+        <li><a href="https://view.asiae.co.kr/en/article/2025022510583368456" target="_blank" rel="noopener">아시아경제 – 우주항공청, 2030년대 중반 우주인 양성 전망 (2025.2.25)</a></li>
+      </ul>
+      <h3>연표</h3>
+      <ul>
+        <li><a href="https://www.nasa.gov/history/20-years-ago-space-station-construction-begins" target="_blank" rel="noopener">NASA – ISS 건설의 시작, 자랴 발사 (1998.11.20)</a></li>
+        <li><a href="https://www.nasa.gov/image-article/launch-of-nasa-spacex-demo-2-mission/" target="_blank" rel="noopener">NASA – 크루 드래건 데모-2 발사 (2020.5.30)</a></li>
+      </ul>
+      <h3>사진</h3>
+      <ul>
+        <li><a href="https://images.nasa.gov/details/iss066e081311" target="_blank" rel="noopener">국제우주정거장 (2021.11.8) – NASA</a></li>
+        <li><a href="https://images.nasa.gov/details/iss065e434054" target="_blank" rel="noopener">첨단 식물 재배 장치 속 고추 (2021.9.30) – NASA</a></li>
+        <li><a href="https://images.nasa.gov/details/iss065e125924" target="_blank" rel="noopener">새 태양전지판 iROSA (2021.6.20) – NASA</a></li>
+        <li><a href="https://images.nasa.gov/details/iss074e0458279" target="_blank" rel="noopener">캐나담2에 붙잡힌 시그너스 XL (2026.4.13) – NASA</a></li>
+        <li><a href="https://images.nasa.gov/details/art002e016318" target="_blank" rel="noopener">아르테미스 2호가 본 일식 (2026.4.6) – NASA</a></li>
+        <li><a href="https://images.nasa.gov/details/iss062e082060" target="_blank" rel="noopener">ISS에서 본 서울의 밤 (2020.3.5) – NASA</a></li>
+      </ul>
+    </section>
+  </div>
+</article>
+
+<footer>
+  <div class="wrap">
+    <img src="../assets/logo-light.png" alt="OrbitCraft" width="484" height="360" loading="lazy">
+    <span>© 2026 OrbitCraft · 문현빈</span>
+    <a href="../index.html#monthly">← OrbitCraft로 돌아가기</a>
+  </div>
+</footer>
+<script>
+(function () {
+  var bar = document.getElementById("progress");
+  function upd() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, scrollY / h) : 0).toFixed(4) + ")";
+  }
+  addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+  var els = document.querySelectorAll("article figure, .table-wrap, .tl-wrap, blockquote.closing");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+    els.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+  if (!location.hostname.endsWith("github.io")) {
+    document.querySelectorAll('a[target="_blank"]').forEach(function (a) { if (!/^https?:/.test(a.getAttribute("href"))) a.removeAttribute("target"); });
+  }
+})();
+</script>
+</body>
+</html>
